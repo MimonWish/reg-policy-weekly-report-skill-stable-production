@@ -1,8 +1,10 @@
 ---
 name: reg_policy_weekly_report_weekly_briefing
-description: >-
+description: |
   根据用户确认纳入范围的周度监管政策清单，检索官网正式原文，抽取政策事实，
-  分析对平安集团及相关专业公司或业务板块的影响，并输出正式版《监管政策周报》。
+  分析对平安集团及相关专业公司或业务板块的影响，并输出正式版《监管政策周报》（Markdown + .docx）。
+  支持自进化：用户上传专家终稿后，自动落差分析并提炼规则——高置信度规则自动写入知识库，
+  中低置信度规则等待人工确认，持续提升生成质量。
 version: 1.1.0
 mode: skill-as-instructions
 entry: SKILL.md
@@ -67,7 +69,7 @@ execution_contract:
 - `examples/output.bad_vs_good.md`
 
 **自进化知识库（有文件时加载，无文件时跳过）**
-- `knowledge/evolution_rules.yaml` — 已确认的 active 规则，只加载 `apply_status: active` 的条目
+- `knowledge/evolution_rules.yaml` — 已确认的 active 规则，只加载 `apply_status: active` 的条目；文件存在但 `rules` 为空列表时，视同无规则，跳过加载
 - `knowledge/business_mapping.yaml` — 政策类型→平安主体+动作映射，与本周政策类型相关的条目
 - `knowledge/good_examples.md` — 历史优秀样例，参考风格
 - `knowledge/negative_examples.md` — 负面样例，生成时主动规避
@@ -232,24 +234,7 @@ execution_contract:
 
 ### Step 9. 输出 Word 文档
 
-自检通过后，执行以下步骤生成带格式的 .docx：
-
-**1. 将正文内容序列化为 JSON**，结构遵循 `output.schema.json`，在 `paragraph1` / `paragraph2` 字段中用以下标注标记格式：
-- `[[R:文字]]` → 红色加粗（用于：文件名、生效时间、核心制度词、受影响主体名称）
-- `[[B:文字]]` → 仅加粗（用于：最关键动作）
-- 其余文字 → 普通样式
-
-**2. 调用渲染脚本**：
-```bash
-python scripts/render_docx.py --input report.json --output 监管政策周报_YYYY.MM.DD.docx
-```
-
-脚本位于 `scripts/render_docx.py`，自动应用格式规则并输出 .docx。
-
-**格式规则**：
-- 周报标题（监管政策周报 / #YYYY.MM.DD）居中加粗，14pt
-- 每条标题加粗，11pt
-- `[[R:...]]` 红色加粗，`[[B:...]]` 加粗，其余普通
+自检通过后，将正文序列化为 JSON 并调用渲染脚本输出 .docx。详见 `COMMANDS.md` 第 3 节。
 
 ## 6. 状态与动作强度
 - 正式实施 / 已实施：可写“应立即、应尽快、应启动、应修订、应开展专项排查”

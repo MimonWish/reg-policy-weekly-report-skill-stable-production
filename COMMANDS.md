@@ -73,7 +73,7 @@ data/weekly_cases/{YYYY.MM.DD}/
 
 ### Step C：候选规则提炼
 1. 读取 `evolution_rule_extraction_prompt.md`
-2. 读取 `gap_analysis.md` + `knowledge/evolution_rules.yaml`（避免重复）
+2. 读取 `data/weekly_cases/{YYYY.MM.DD}/gap_analysis.md` + `knowledge/evolution_rules.yaml`（避免重复）
 3. 按置信度分级处理：
    - `confidence: high`（同类落差历史出现≥2次）→ 自动设为 `apply_status: active`，直接追加到 `knowledge/evolution_rules.yaml`
    - `confidence: medium` / `low` → 设为 `apply_status: pending`，等待人工确认
