@@ -61,7 +61,7 @@ def render(report: dict, output_path: str):
     # 周报标题
     for line in ['监管政策周报', f"#{report['report_date']}".replace('-', '.')]:
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         run = p.add_run(line)
         run.bold = True
         run.font.size = TITLE_SIZE
