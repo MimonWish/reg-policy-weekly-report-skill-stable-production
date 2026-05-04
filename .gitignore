@@ -1,0 +1,5 @@
+output/*.docx
+data/weekly_cases/*/skill_draft.md
+data/weekly_cases/*/expert_final.md
+*.pyc
+__pycache__/

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeeklyPolicyListInput",
+  "type": "object",
+  "required": [
+    "report_date",
+    "report_type",
+    "policies"
+  ],
+  "properties": {
+    "report_date": {
+      "type": "string",
+      "description": "周报日期，格式 YYYY.MM.DD"
+    },
+    "report_type": {
+      "type": "string",
+      "const": "监管政策周报"
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "issuer",
+          "title",
+          "url",
+          "include"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "官网发布日期，格式 YYYY-MM-DD"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "正式发文机构名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "文件正式全称，不带机构前缀"
+          },
+          "url": {
+            "type": "string",
+            "description": "原文链接，优先官网"
+          },
+          "include": {
+            "type": "boolean",
+            "description": "是否纳入本期周报"
+          },
+          "notes": {
+            "type": "string",
+            "description": "人工备注，可为空"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

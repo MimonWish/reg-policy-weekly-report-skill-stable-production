@@ -1,0 +1,27 @@
+name: reg_policy_weekly_report_weekly_briefing
+description: 根据周度监管政策清单生成正式版《监管政策周报》
+version: 1.1.0
+mode: skill-as-instructions
+entry: SKILL.md
+language: zh-CN
+input_schema: input.schema.json
+output_schema: output.schema.json
+files:
+  playbooks:
+    - playbooks/source_retrieval.md
+    - playbooks/scope_and_ranking.md
+    - playbooks/fact_extraction_and_summary.md
+    - playbooks/grouped_pair_rules.md
+    - playbooks/pingan_impact_analysis.md
+    - playbooks/formatting_and_rendering.md
+    - playbooks/quality_self_check.md
+  knowledge:
+    - knowledge/pingan_entities.md
+    - knowledge/status_action_rules.md
+    - knowledge/mature_expression_library.md
+    - knowledge/inclusion_and_exclusion_cases.md
+  examples:
+    - examples/input.weekly_policies.sample.json
+    - examples/output.weekly_report.good.sample.md
+    - examples/output.weekly_report.good.sample2.md
+    - examples/output.bad_vs_good.md

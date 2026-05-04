@@ -1,0 +1,5 @@
+# evolution_rules.yaml
+# 已确认的长期规则。apply_status=active 的规则在每次生成前自动加载。
+# 修改规则需人工确认，不得自动写入。
+
+rules: []

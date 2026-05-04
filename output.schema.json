@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeeklyPolicyReportOutput",
+  "type": "object",
+  "required": [
+    "report_title",
+    "report_date",
+    "items"
+  ],
+  "properties": {
+    "report_title": {
+      "type": "string",
+      "const": "监管政策周报"
+    },
+    "report_date": {
+      "type": "string",
+      "description": "周报日期，格式 YYYY.MM.DD"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "title",
+          "is_key",
+          "paragraph1"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string",
+            "description": "格式：发文机构《新规名称》"
+          },
+          "is_key": {
+            "type": "boolean",
+            "description": "是否重点文件"
+          },
+          "paragraph1": {
+            "type": "string"
+          },
+          "paragraph2": {
+            "type": "string",
+            "description": "仅重点文件可非空"
+          },
+          "status": {
+            "type": "string"
+          },
+          "official_url": {
+            "type": "string"
+          },
+          "official_page_unstable": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,38 @@
+{
+  "report_date": "2026.04.19",
+  "report_type": "监管政策周报",
+  "policies": [
+    {
+      "date": "2026-04-17",
+      "issuer": "中国证监会",
+      "title": "期货公司监督管理办法（征求意见稿）",
+      "url": "https://www.csrc.gov.cn/example1",
+      "include": true,
+      "notes": ""
+    },
+    {
+      "date": "2026-04-17",
+      "issuer": "中国证监会",
+      "title": "关于实施〈期货公司监督管理办法〉有关事项的公告（征求意见稿）",
+      "url": "https://www.csrc.gov.cn/example2",
+      "include": true,
+      "notes": "与主文件需判断是否合并"
+    },
+    {
+      "date": "2026-04-15",
+      "issuer": "中国人民银行、国家外汇管理局",
+      "title": "关于调整银行业金融机构境外贷款业务有关事宜的通知",
+      "url": "https://www.pbc.gov.cn/example3",
+      "include": true,
+      "notes": ""
+    },
+    {
+      "date": "2026-04-15",
+      "issuer": "国务院办公厅",
+      "title": "关于深化投资审批制度改革的意见",
+      "url": "https://www.gov.cn/example4",
+      "include": true,
+      "notes": "间接适用，偏弱处理"
+    }
+  ]
+}
